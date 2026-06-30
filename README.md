@@ -1,29 +1,32 @@
-# Kushal Shah — Portfolio Site
+# Kushal Shah — Portfolio
 
-A static, single-page site (HTML/CSS/JS + Three.js). No build step required.
+A polished, single-page portfolio website for Kushal Shah, showcasing experience in AI/ML engineering, computer vision, RAG systems, and agentic workflow automation. The site is built with HTML, CSS, and JavaScript, with subtle Three.js visuals for a modern, high-end presentation.
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repo (or drag-and-drop the folder at vercel.com/new).
-2. In Vercel, "Import Project" → select the repo → Framework Preset: **Other** (it will auto-detect as static).
-3. Deploy. That's it — `index.html` is served at the root automatically.
+## Highlights
+- Professional one-page layout for personal branding and hiring outreach
+- Sections for profile, experience, selected projects, technical skills, and contact
+- Modern visual design with glassmorphism, motion effects, and responsive behavior
+- Lightweight static deployment with no build step required
 
-Alternatively, with the Vercel CLI from inside this folder: `vercel deploy`.
+## Project Structure
+- index.html — main portfolio content, styling, and interactions
+- README.md — project overview and deployment guidance
+- resume.pdf — downloadable resume file
 
-## What to edit before going live
+## Deployment
+This project is fully static and can be deployed anywhere that serves HTML files.
 
-| What | Where in `index.html` | Notes |
-|---|---|---|
-| LinkedIn URL | Search `Contact` section + nav, `href="#"` next to `in LinkedIn` | Currently a placeholder `#` |
-| GitHub URL | Search `href="#"` next to `⌥ GitHub`, also next to "Source ↗" on both project cards and the LTI Mindtree experience entry | All placeholders |
-| Live demo link | RAG Chatbot project card, `Live Demo ↗` | Point to your deployed Streamlit app |
-| Location | `About` section spec table (`Location` row) and hero meta tag (`📍 Ahmedabad, India`) | I used Ahmedabad based on context — confirm or change |
-| "Open to roles" status | Hero subtitle + About spec table | Update or remove once you're placed |
-| Certification links | `Certifications` section, three `href="#"` | Add Credly/IBM badge URLs if you have them |
-| 4th project card | `+ More on GitHub` ghost card in Projects | Either link it to your GitHub or replace with a real 4th project |
-| Profile photo | Not included — the design intentionally uses no photo (HUD/bounding-box motif instead). Add one if you'd like, in the hero `.hud` area |
-| Resume file | `resume.pdf` in this folder | Replace with an updated version any time — the filename must stay `resume.pdf` or you need to update the `href="resume.pdf"` links (there are two: nav button + hero button) |
+### Vercel
+1. Push the project to GitHub.
+2. Open Vercel and import the repository.
+3. Use the default static settings.
+4. Deploy.
 
-## Notes
-- All metrics in the hero/about/experience sections (94% accuracy, 25+ FPS, 30% false-positive reduction, 40% inspection time cut) are pulled directly from your resume — nothing invented there.
-- The bounding-box labels in the hero ("COMPUTER_VISION · 0.97" etc.) are decorative/thematic, not real model scores.
-- Fonts (Space Grotesk / IBM Plex Sans / IBM Plex Mono) and Three.js load from public CDNs — no API keys needed.
+### Local Preview
+Open index.html directly in a browser, or serve the folder locally with a simple static server.
+
+## Professional Summary
+Kushal Shah is an AI/ML Engineer focused on turning research-driven ideas into reliable, production-ready systems. His work spans computer vision, retrieval-augmented generation, and workflow automation, with an emphasis on building intelligent products that deliver measurable impact.
+
+## Contact
+For professional inquiries, collaborations, or opportunities, reach out through the contact section of the portfolio or connect via LinkedIn.

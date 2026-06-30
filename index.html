@@ -192,11 +192,13 @@ header.nav {
   width: min(92%, 760px); padding: 10px 18px;
   display: flex; align-items: center; justify-content: space-between;
   border-radius: var(--radius-full); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 12px;
 }
 .nav.scrolled {
   top: 10px; background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(20px); border-color: rgba(255,255,255,0.05); box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
 }
 .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+.nav-shell { display: flex; align-items: center; gap: 10px; position: relative; }
 .nav-links { display: flex; gap: 6px; align-items: center; }
 .nav-links a {
   font-size: 0.875rem; font-weight: 500; padding: 8px 12px; border-radius: var(--radius-full);
@@ -210,9 +212,24 @@ header.nav {
   color: var(--text-muted); transition: 0.3s;
 }
 .nav-link:hover { color: var(--text-main); background: rgba(255,255,255,0.05); }
+.menu-toggle {
+  display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04); align-items: center; justify-content: center; flex-direction: column; gap: 4px;
+  padding: 0;
+}
+.menu-toggle span {
+  width: 18px; height: 2px; border-radius: 999px; background: var(--text-main); transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.menu-toggle.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle.active span:nth-child(2) { opacity: 0; }
+.menu-toggle.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .nav-cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #fff !important;
-  font-weight: 600; padding: 8px 16px !important; margin-left: 0;
+  font-weight: 600; padding: 8px 16px !important; margin-left: 0; white-space: nowrap;
+}
+.download-icon {
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; line-height: 1; transform: translateY(-1px);
 }
 .nav-cta:hover { transform: scale(1.03); box-shadow: 0 0 20px rgba(139, 92, 246, 0.4); }
 
@@ -340,7 +357,20 @@ footer p { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-
   .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 48px; }
 }
 @media(max-width: 768px) {
-  .nav-links { display: none; /* Can implement hamburger if needed, kept hidden for extreme clean look on mobile initially */ }
+  header.nav { width: min(94%, 760px); padding: 10px 14px; align-items: flex-start; }
+  .nav-shell { width: 100%; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .nav-links {
+    display: none; position: absolute; top: calc(100% + 10px); left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px;
+    border-radius: 16px; background: rgba(3, 7, 18, 0.96); border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { width: 100%; padding: 10px 12px; }
+  .nav-actions { width: 100%; justify-content: flex-end; gap: 8px; }
+  .menu-toggle { display: flex; }
+  .nav-link { display: inline-flex; }
+  .nav-cta { padding: 8px 14px !important; }
   .hero h1 { font-size: 2.5rem; }
   .project-grid { grid-template-columns: 1fr; }
   .contact-form { padding: 24px; }
@@ -357,15 +387,26 @@ footer p { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-
 <div class="cursor-ring" aria-hidden="true"></div>
 <header class="nav glass" id="navbar">
   <a href="#top" class="brand">K.S.</a>
-  <nav class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-  </nav>
-  <div class="nav-actions">
-    <a href="#contact" class="nav-link">Contact</a>
-    <a href="resume.pdf" download class="btn nav-cta">Resume ⭳</a>
+  <div class="nav-shell">
+    <nav class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="resume.pdf" download class="btn nav-cta">
+        <span>Resume</span>
+        <span class="download-icon">⭳</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -504,8 +545,8 @@ footer p { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-
             <span>Streamlit</span><span>LangGraph</span><span>FAISS</span><span>Groq</span>
           </div>
           <div class="links">
-            <a href="#">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
-            <a href="#" style="margin-left:12px;">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+            <a href="https://rag-document-chatbot-dnent3vrb5bwnzsd7zpovz.streamlit.app/">Live Demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+            <a href="https://github.com/Kush0210/RAG-Document-Chatbot" style="margin-left:12px;">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
           </div>
         </article>
 
@@ -594,6 +635,10 @@ footer p { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-
             <a href="https://www.linkedin.com/in/kushal-shah-094365232" class="c-method">
               <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></div>
               LinkedIn Profile
+            </a>
+            <a href="https://github.com/Kush0210/kushal-portfolio" class="c-method" target="_blank" rel="noopener noreferrer">
+              <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.94-2.64c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.4 3.4 0 0 0 9 18.1V21"></path></svg></div>
+              GitHub Repository
             </a>
           </div>
         </div>
@@ -719,11 +764,32 @@ form.addEventListener('submit', e => {
     });
 });
 
+// --- Mobile Menu Toggle ---
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.classList.toggle('active', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
 // --- Custom Cursor Interaction ---
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorRing = document.querySelector('.cursor-ring');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (cursorDot && cursorRing && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+if (cursorDot && cursorRing && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion && window.innerWidth > 1024) {
   let mouseX = 0;
   let mouseY = 0;
   let ringX = 0;
@@ -762,6 +828,7 @@ if (cursorDot && cursorRing && window.matchMedia('(hover: hover) and (pointer: f
 function initTiltCards() {
   const cards = document.querySelectorAll('.tilt-card');
   if (!cards.length) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth < 900) return;
 
   cards.forEach((card) => {
     card.addEventListener('mousemove', (event) => {
@@ -790,11 +857,12 @@ function initThreeJS() {
 
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, reduceMotion ? 1.1 : 1.5));
   container.appendChild(renderer.domElement);
 
   // Generate particles
-  const particleCount = window.innerWidth < 768 ? 400 : 1000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const particleCount = reduceMotion ? 350 : (window.innerWidth < 1024 ? 500 : 800);
   const geometry = new THREE.BufferGeometry();
   const positions = [];
   const colors = [];
