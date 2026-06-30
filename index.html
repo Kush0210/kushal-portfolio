@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030712'/%3E%3Crect x='8' y='8' width='48' height='48' rx='8' fill='none' stroke='%238b5cf6' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='system-ui, sans-serif' font-weight='800' font-size='28' fill='%2306b6d4' text-anchor='middle'%3EKS%3C/text%3E%3Ccircle cx='56' cy='8' r='4' fill='%23f43f5e'/%3E%3C/svg%3E">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kushal Shah — AI/ML Engineer</title>
@@ -9,6 +10,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'Rosehot';
+  src: url('./fonts/Rosehot.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  /* This tells the browser to use the alternate versions of the letters */
+  font-feature-settings: "salt" 1, "swsh" 1;
+}
+</style>
 <!-- Three.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
@@ -30,6 +42,7 @@
   --text-dark: #cbd5e1;
   
   --font-display: 'Space Grotesk', sans-serif;
+  --font-brand: 'Rosehot', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   
@@ -197,7 +210,7 @@ header.nav {
 .nav.scrolled {
   top: 10px; background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(20px); border-color: rgba(255,255,255,0.05); box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
 }
-.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+.brand { font-family: var(--font-brand); font-weight: 400; font-size: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .nav-shell { display: flex; align-items: center; gap: 10px; position: relative; }
 .nav-links { display: flex; gap: 6px; align-items: center; }
 .nav-links a {
@@ -386,7 +399,7 @@ footer p { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
 <header class="nav glass" id="navbar">
-  <a href="#top" class="brand">K.S.</a>
+  <a href="#top" class="brand">Kushal Shah</a>
   <div class="nav-shell">
     <nav class="nav-links" id="nav-links">
       <a href="#about">About</a>
